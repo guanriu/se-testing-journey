@@ -31,7 +31,7 @@ if __name__ == "__main__":
     load_dotenv()
     ai_key=os.getenv("ZHIPU_API_KEY")
     ask_ai_re = ZhipuClient("https://open.bigmodel.cn/api/paas/v4/chat/completions",api_key=ai_key)
-    ask_ai_res = ask_ai_re.ask_ai(prompt="你是一个机器人",user_content="返回数字200给我")
+    ask_ai_res = ask_ai_re.ask_ai(prompt="你是一个机器人",user_content="返回数字200和数字900给我")
     if ask_ai_res.status_code == 200 :
         ai_text = ask_ai_res.json()["choices"][0]["message"]["content"]
         with open("aiask_replay.md","w",encoding="utf-8") as f:
@@ -42,17 +42,17 @@ if __name__ == "__main__":
         print(f"详细报错原因: {ask_ai_res.text}")
 
 
-@pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item,call):
-    print(f"\n--发现有人跑完了，当前的用例名字是：{item.name}")
-    outcome = yield
-    report = outcome.get_result()
-    print(f"【监听器报告】用例 {item.name} 跑完了，当前阶段是: {report.when}，状态是失败吗？ {report.failed}")
-    if report.when == "call" and report.failed:
-        if "critical" in item.name:
-            print(f"\n[命中目标]核心用例{item.name},真的挂了！我准备好呼叫AI了！")
-        else:
-            print(f"\n[忽略],普通用例{item.name}挂了，但我b不理他")
+# @pytest.hookimpl(hookwrapper=True)
+# def pytest_runtest_makereport(item,call):
+#     print(f"\n--发现有人跑完了，当前的用例名字是：{item.name}")
+#     outcome = yield
+#     report = outcome.get_result()
+#     print(f"【监听器报告】用例 {item.name} 跑完了，当前阶段是: {report.when}，状态是失败吗？ {report.failed}")
+#     if report.when == "call" and report.failed:
+#         if "critical" in item.name:
+#             print(f"\n[命中目标]核心用例{item.name},真的挂了！我准备好呼叫AI了！")
+#         else:
+#             print(f"\n[忽略],普通用例{item.name}挂了，但我b不理他")      这里同样的这段代码放到conftest.py文件里了，虽然这段代码在这里没有用
 
 
 

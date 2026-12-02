@@ -1,12 +1,12 @@
 import pytest
 import requests
-@pytest.fixture
-def api_access():
-    session = requests.Session()
-    session.headers.update({
-        "Content-Type":"application/json"
-    })
-    return session
+# @pytest.fixture
+# def api_access():
+#     session = requests.Session()
+#     session.headers.update({
+#         "Content-Type":"application/json"
+#     })
+#     return session      此fixture已放置在conftest.py文件中
 def test_get_user_list(api_access):
     url = "https://jsonplaceholder.typicode.com/users"
     resp = api_access.get(url,timeout=10)
